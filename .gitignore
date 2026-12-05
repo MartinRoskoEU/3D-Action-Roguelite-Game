@@ -1,0 +1,22 @@
+# Godot editor cache and generated project data
+/.godot/
+/android/
+
+# Local editor settings
+/.vscode/
+/.idea/
+/.vs/
+
+# Local build and export output
+/bin/
+/obj/
+/build/
+/exports/
+
+# Temporary and OS-generated files
+*.tmp
+*.temp
+*.swp
+*~
+Thumbs.db
+.DS_Store

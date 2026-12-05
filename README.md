@@ -1,0 +1,52 @@
+# Rogue Like Game
+
+Foundation status is **Initialized**.
+
+## Game overview and goals
+
+Rogue Like Game is a real-time 3D sci-fi action roguelite with a distinctive, stylized voxel-inspired art direction. The player controls a Guardian responsible for protecting temporal locks that imprison an enemy in an alternate dimension.
+
+The Guardian enters the alternate dimension, explores procedurally generated dungeons, and fights enemies trying to breach the temporal locks. The player must reach and secure the threatened lock before it is breached. Success allows the player to progress to the next level. Failure restarts the run.
+
+## First playable milestone
+
+The initial priority is a functional, stable prototype with keyboard and mouse controls and fully offline play. It should demonstrate:
+
+- Basic player movement and camera controls.
+- A simple handcrafted 3D test level.
+- Basic real-time combat and one enemy type.
+- One temporal lock and a basic objective.
+- Basic success, failure, and restart conditions.
+
+Procedural generation, progression, advanced combat, and final visual assets will be introduced incrementally after this milestone.
+
+## Development status
+
+The workspace contains an empty Godot project. There is no main scene, gameplay code, or playable build yet.
+
+## Technology and requirements
+
+- The initial target platform is 64-bit Windows PC.
+- Use Godot 4.7.2 .NET and GDScript exclusively. Adding C# or external dependencies requires explicit approval.
+- Target resolution is 1920 × 1080 at a stable 60 FPS.
+- Intended minimum system RAM is 8 GB. Minimum CPU and GPU requirements are **Undecided**.
+- Prefer built-in, officially supported Godot features. Renderer selection is **Undecided**.
+
+## Setup and launch
+
+Use the 64-bit Windows build of Godot 4.7.2 .NET and import [project.godot](project.godot) in the Godot Project Manager. There is no scene to run yet.
+
+## Development and validation
+
+Follow [AGENTS.md](AGENTS.md) for scope, review, and validation. Use profiling and measured performance data to guide optimization. Keep the architecture modular and straightforward as the prototype develops.
+
+An isolated headless editor import passed with Godot 4.7.2 .NET on Windows. To repeat the check, run the Godot console executable with `--headless --path <project-folder> --editor --import` against a temporary project copy. Gameplay and performance validation are pending a playable scene.
+
+## Documentation
+
+- [Project index](docs/project-index.md) locates project configuration and validation entry points.
+- [Architecture](docs/architecture.md) records current structure, approved constraints, and open decisions.
+
+## Licensing
+
+**Undecided**.
