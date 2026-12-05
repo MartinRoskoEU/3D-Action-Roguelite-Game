@@ -1,10 +1,10 @@
-# Rogue Like Game
+# 3D Action Roguelite Game
 
 Foundation status is **Initialized**.
 
 ## Game overview and goals
 
-Rogue Like Game is a real-time 3D sci-fi action roguelite with a distinctive, stylized voxel-inspired art direction. The player controls a Guardian responsible for protecting temporal locks that imprison an enemy in an alternate dimension.
+3D Action Roguelite Game is a real-time 3D sci-fi action roguelite with a distinctive, stylized voxel-inspired art direction. The player controls a Guardian responsible for protecting temporal locks that imprison an enemy in an alternate dimension.
 
 The Guardian enters the alternate dimension, explores procedurally generated dungeons, and fights enemies trying to breach the temporal locks. The player must reach and secure the threatened lock before it is breached. Success allows the player to progress to the next level. Failure restarts the run.
 
