@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://camera/top_down_camera_rig.gd" id="1_rig"]
+
+[node name="TopDownCameraRig" type="Node3D"]
+physics_interpolation_mode = 2
+script = ExtResource("1_rig")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+projection = 1
+current = true

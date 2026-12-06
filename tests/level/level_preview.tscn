@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/level/level_preview.gd" id="1_preview"]
+[ext_resource type="Script" path="res://level/level_generator.gd" id="2_level"]
+[ext_resource type="PackedScene" path="res://camera/top_down_camera_rig.tscn" id="3_camera"]
+[ext_resource type="Script" path="res://level/level_settings.gd" id="4_settings"]
+
+[sub_resource type="Resource" id="Resource_settings"]
+script = ExtResource("4_settings")
+
+[sub_resource type="Environment" id="Environment_preview"]
+background_mode = 1
+background_color = Color(0.055, 0.072, 0.103, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.82, 0.88, 1, 1)
+ambient_light_energy = 0.65
+
+[node name="LevelPreview" type="Node3D"]
+script = ExtResource("1_preview")
+
+[node name="Level" type="Node3D" parent="."]
+script = ExtResource("2_level")
+settings = SubResource("Resource_settings")
+
+[node name="CameraRig" parent="." instance=ExtResource("3_camera")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_preview")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55, -30, 0)
+light_energy = 1.0
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="PanelContainer" parent="HUD"]
+offset_left = 16.0
+offset_top = 16.0
+
+[node name="Padding" type="MarginContainer" parent="HUD/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="Rows" type="VBoxContainer" parent="HUD/Panel/Padding"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Controls" type="HBoxContainer" parent="HUD/Panel/Padding/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SeedLabel" type="Label" parent="HUD/Panel/Padding/Rows/Controls"]
+layout_mode = 2
+text = "Seed"
+
+[node name="SeedInput" type="LineEdit" parent="HUD/Panel/Padding/Rows/Controls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(188, 0)
+layout_mode = 2
+placeholder_text = "Integer"
+
+[node name="Regenerate" type="Button" parent="HUD/Panel/Padding/Rows/Controls"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Regenerate"
+
+[node name="NextSeed" type="Button" parent="HUD/Panel/Padding/Rows/Controls"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Next seed"
+
+[node name="FrameLevel" type="Button" parent="HUD/Panel/Padding/Rows/Controls"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Frame level"
+
+[node name="Status" type="Label" parent="HUD/Panel/Padding/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Help" type="Label" parent="HUD/Panel/Padding/Rows"]
+layout_mode = 2
+text = "WASD / arrows to pan  ·  Scroll to zoom  ·  Green start / amber temporal lock"

@@ -1,0 +1,611 @@
+{
+  "coordinate_system": "glTF / Godot, metres; +Y up, +Z model front; basis vectors are columns",
+  "sockets": {
+    "HeadSocket": {
+      "bone_gltf": "mixamorig:Head",
+      "socket_local_to_bone": {
+        "basis_columns": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.99999994,
+            8e-08
+          ],
+          [
+            -0.0,
+            -8e-08,
+            0.99999994
+          ]
+        ],
+        "origin_m": [
+          0.0,
+          6e-08,
+          1e-08
+        ]
+      },
+      "socket_rest_world": {
+        "basis_columns": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.99999994,
+            8e-08
+          ],
+          [
+            -0.0,
+            -8e-08,
+            0.99999994
+          ]
+        ],
+        "origin_m": [
+          0.0,
+          0.94000006,
+          1e-08
+        ]
+      }
+    },
+    "LeftShoulderSocket": {
+      "bone_gltf": "mixamorig:LeftShoulder",
+      "socket_local_to_bone": {
+        "basis_columns": [
+          [
+            3e-08,
+            0.99999994,
+            6e-08
+          ],
+          [
+            -1.0,
+            3e-08,
+            -4e-08
+          ],
+          [
+            -4e-08,
+            -6e-08,
+            1.0
+          ]
+        ],
+        "origin_m": [
+          -1.2e-07,
+          0.16600001,
+          -1e-08
+        ]
+      },
+      "socket_rest_world": {
+        "basis_columns": [
+          [
+            1.0,
+            4e-08,
+            6e-08
+          ],
+          [
+            -4e-08,
+            1.00000012,
+            -1.2e-07
+          ],
+          [
+            -6e-08,
+            1.2e-07,
+            1.0
+          ]
+        ],
+        "origin_m": [
+          0.237,
+          0.8350001,
+          -1e-08
+        ]
+      }
+    },
+    "RightShoulderSocket": {
+      "bone_gltf": "mixamorig:RightShoulder",
+      "socket_local_to_bone": {
+        "basis_columns": [
+          [
+            3e-08,
+            -0.99999988,
+            -6e-08
+          ],
+          [
+            0.99999988,
+            3e-08,
+            -4e-08
+          ],
+          [
+            4e-08,
+            -6e-08,
+            0.99999994
+          ]
+        ],
+        "origin_m": [
+          0.0,
+          0.16599998,
+          -1e-08
+        ]
+      },
+      "socket_rest_world": {
+        "basis_columns": [
+          [
+            0.99999994,
+            -4e-08,
+            -6e-08
+          ],
+          [
+            4e-08,
+            0.99999994,
+            -1.2e-07
+          ],
+          [
+            6e-08,
+            1.2e-07,
+            0.99999994
+          ]
+        ],
+        "origin_m": [
+          -0.23699997,
+          0.83499998,
+          -1e-08
+        ]
+      }
+    },
+    "BackSocket": {
+      "bone_gltf": "mixamorig:Spine2",
+      "socket_local_to_bone": {
+        "basis_columns": [
+          [
+            -1.0,
+            -9e-08,
+            -9e-08
+          ],
+          [
+            -9e-08,
+            1.0,
+            8e-08
+          ],
+          [
+            9e-08,
+            8e-08,
+            -1.0
+          ]
+        ],
+        "origin_m": [
+          -1e-08,
+          -0.01499999,
+          -0.168
+        ]
+      },
+      "socket_rest_world": {
+        "basis_columns": [
+          [
+            -1.0,
+            -9e-08,
+            -9e-08
+          ],
+          [
+            -9e-08,
+            1.0,
+            8e-08
+          ],
+          [
+            9e-08,
+            8e-08,
+            -1.0
+          ]
+        ],
+        "origin_m": [
+          -1e-08,
+          0.745,
+          -0.168
+        ]
+      }
+    },
+    "LeftHandSocket": {
+      "bone_gltf": "mixamorig:LeftHand",
+      "socket_local_to_bone": {
+        "basis_columns": [
+          [
+            -0.24427104,
+            0.49735698,
+            -0.83244687
+          ],
+          [
+            -0.82426941,
+            -0.55868602,
+            -0.09192332
+          ],
+          [
+            -0.51079506,
+            0.66370624,
+            0.54642683
+          ]
+        ],
+        "origin_m": [
+          6e-08,
+          0.06900001,
+          0.02199997
+        ]
+      },
+      "socket_rest_world": {
+        "basis_columns": [
+          [
+            0.49735695,
+            0.24427098,
+            -0.83244681
+          ],
+          [
+            -0.55868602,
+            0.82426929,
+            -0.09192335
+          ],
+          [
+            0.66370618,
+            0.51079512,
+            0.54642677
+          ]
+        ],
+        "origin_m": [
+          0.62199998,
+          0.83499992,
+          0.02199997
+        ]
+      }
+    },
+    "RightHandSocket": {
+      "bone_gltf": "mixamorig:RightHand",
+      "socket_local_to_bone": {
+        "basis_columns": [
+          [
+            -1.3e-07,
+            -0.99999988,
+            6e-08
+          ],
+          [
+            0.99999994,
+            -1.3e-07,
+            -4e-08
+          ],
+          [
+            4e-08,
+            6e-08,
+            0.99999994
+          ]
+        ],
+        "origin_m": [
+          -0.0,
+          0.06699997,
+          0.00799998
+        ]
+      },
+      "socket_rest_world": {
+        "basis_columns": [
+          [
+            0.99999994,
+            -1.6e-07,
+            6e-08
+          ],
+          [
+            1.6e-07,
+            1.0,
+            -1.2e-07
+          ],
+          [
+            -6e-08,
+            1.2e-07,
+            0.99999994
+          ]
+        ],
+        "origin_m": [
+          -0.61999995,
+          0.83499998,
+          0.00799998
+        ]
+      }
+    },
+    "LeftShieldSocket": {
+      "bone_gltf": "mixamorig:LeftForeArm",
+      "socket_local_to_bone": {
+        "basis_columns": [
+          [
+            0.58965945,
+            -7e-08,
+            -0.80765182
+          ],
+          [
+            -0.06318817,
+            -0.99693495,
+            -0.04613303
+          ],
+          [
+            -0.8051762,
+            0.07823681,
+            -0.587852
+          ]
+        ],
+        "origin_m": [
+          -0.06924517,
+          0.12872833,
+          -0.05055527
+        ]
+      },
+      "socket_rest_world": {
+        "basis_columns": [
+          [
+            -8e-08,
+            -0.58965957,
+            -0.80765176
+          ],
+          [
+            -0.99693495,
+            0.06318817,
+            -0.04613303
+          ],
+          [
+            0.0782368,
+            0.80517608,
+            -0.58785218
+          ]
+        ],
+        "origin_m": [
+          0.53372836,
+          0.90424514,
+          -0.05055527
+        ]
+      }
+    },
+    "RightShieldSocket": {
+      "bone_gltf": "mixamorig:RightForeArm",
+      "socket_local_to_bone": {
+        "basis_columns": [
+          [
+            0.5892331,
+            4e-08,
+            0.80796295
+          ],
+          [
+            0.09086525,
+            -0.99365598,
+            -0.06626637
+          ],
+          [
+            0.80283731,
+            0.11246212,
+            -0.58549517
+          ]
+        ],
+        "origin_m": [
+          0.06904388,
+          0.13167179,
+          -0.05035257
+        ]
+      },
+      "socket_rest_world": {
+        "basis_columns": [
+          [
+            -3e-08,
+            0.58923316,
+            0.80796289
+          ],
+          [
+            0.99365586,
+            0.09086524,
+            -0.06626638
+          ],
+          [
+            -0.11246212,
+            0.80283719,
+            -0.58549511
+          ]
+        ],
+        "origin_m": [
+          -0.53667182,
+          0.90404385,
+          -0.05035257
+        ]
+      }
+    }
+  },
+  "rigid_accessories": {
+    "CH_Hair": {
+      "file": "accessories/CH_Hair.glb",
+      "socket": "HeadSocket",
+      "asset_local_to_socket": {
+        "basis_columns": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "CH_ShoulderPad_L": {
+      "file": "accessories/CH_ShoulderPad_L.glb",
+      "socket": "LeftShoulderSocket",
+      "asset_local_to_socket": {
+        "basis_columns": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "CH_ShoulderPad_R": {
+      "file": "accessories/CH_ShoulderPad_R.glb",
+      "socket": "RightShoulderSocket",
+      "asset_local_to_socket": {
+        "basis_columns": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "EQ_Sword": {
+      "file": "accessories/EQ_Sword.glb",
+      "socket": "RightHandSocket",
+      "asset_local_to_socket": {
+        "basis_columns": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "EQ_Shield": {
+      "file": "accessories/EQ_Shield.glb",
+      "socket": "LeftShieldSocket",
+      "asset_local_to_socket": {
+        "basis_columns": [
+          [
+            -1.3e-07,
+            1.00000012,
+            0.0
+          ],
+          [
+            -1.00000012,
+            -1.3e-07,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "origin_m": [
+          0.0,
+          -0.09,
+          0.0
+        ]
+      },
+      "alternate_mount": {
+        "socket": "RightShieldSocket",
+        "asset_local_to_socket": {
+          "basis_columns": [
+            [
+              0.94010442,
+              -0.34088665,
+              -8e-08
+            ],
+            [
+              0.34088668,
+              0.94010442,
+              -3e-08
+            ],
+            [
+              -3e-08,
+              4e-08,
+              1.0
+            ]
+          ],
+          "origin_m": [
+            -0.1950717,
+            0.10749929,
+            0.02483893
+          ]
+        },
+        "loadout_note": "Stow the right-hand sword. Its Walking swing crosses the right shield."
+      }
+    },
+    "EQ_Backpack": {
+      "file": "accessories/EQ_Backpack.glb",
+      "socket": "BackSocket",
+      "asset_local_to_socket": {
+        "basis_columns": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

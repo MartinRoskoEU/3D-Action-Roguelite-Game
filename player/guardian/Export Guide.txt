@@ -1,0 +1,114 @@
+# Guardian GLB export guide
+
+Source: the active Chibi Adventurer / Dungeon Humanoid Rig in player_v1.blend.
+Exported with Blender 5.2.5 LTS's bundled glTF 2.0 exporter for Godot 4.7.2.
+
+## Files
+
+- guardian.glb — T-pose base character. Includes the original nine skinned modules,
+  22-bone Mixamo hierarchy, eight sockets and packed 256 × 256 pixel atlas.
+- animations/Walking.glb — in-place Walking only. 63 samples at 60 fps, from
+  0 through 1.033333 s. The last sample matches the first. A small original
+  cuffs mesh carries the skin and bind pose so the importer can identify the
+  skeleton. Animation Library import discards that visual mesh.
+- accessories/*.glb — six independent rigid accessories, with their original
+  names, grip pivots and socket-relative fit.
+- skinned/*.glb — seven optional replacements for existing body modules.
+  Each keeps its weights and a matching full skeleton for import.
+- attachments.json — exact Godot/glTF-space bone-relative socket offsets,
+  rigid accessory mounting transforms and an alternate right-shield fit.
+  This is reference data. Godot does not import it as attachment logic.
+
+## Scale and axes
+
+1 Blender unit = 1 metre. Godot dimensions in the T-pose without rigid
+accessories are approximately 1.398 m wide, 1.389 m high and 0.439 m deep.
+With hair mounted, the character is 1.502 m high. Ground is Y = 0 in Godot.
+The GLBs use +Y up and +Z model forward, with +X on the character's left.
+Import at root scale 1.0.
+
+## Godot 4.7.2 setup
+
+1. Import guardian.glb as Scene. Retain the imported node hierarchy and leave
+   skeleton retargeting/renaming disabled. Use named skins for the optional
+   replacements. Leave the root scale at 1.0. Disable generated LODs if the
+   authored low-poly silhouette is required at every distance.
+2. Select animations/Walking.glb, set Import As to Animation Library, set
+   animation FPS to 60 and leave trimming off, then Reimport. Add that
+   AnimationLibrary to an AnimationPlayer whose Root Node is the same Guardian
+   instance root the animation tracks are relative to. Keep the rig hierarchy
+   and node names consistent across both imports. Enable linear looping for
+   Walking in the import options or in the animation resource as appropriate.
+   For future Mixamo clips, retarget each clip onto this same rest skeleton in
+   Blender and export it separately using the same rig and import settings.
+3. Instance each rigid accessory under its named socket marker. Preserve the
+   imported local transform on the asset node; the mounting offset is already
+   part of the GLB. Do not apply attachments.json's asset offset a second time.
+   The JSON also includes absolute rest transforms for diagnosis.
+4. GLB bone names preserve the Blender mixamorig: prefix exactly. If Godot
+   normalizes any names, use the actual imported Skeleton3D bone names in
+   BoneAttachment3D and import the model and library with identical naming
+   settings. Where an imported socket already follows its bone, reuse it.
+   If a socket needs manual reconstruction, add a BoneAttachment3D child
+   under Skeleton3D, set its bone_name to the corresponding imported bone,
+   keep override_pose off, and place a Node3D with the socket's exact name
+   below it. Apply socket_local_to_bone from attachments.json to that Node3D,
+   then instance the accessory under it. The JSON basis vectors are columns
+   for Godot Basis(x_axis, y_axis, z_axis); translation is origin_m.
+5. The packed atlas requests nearest filtering. If Godot material overrides
+   change that, set Texture Filter to Nearest on the imported/external
+   BaseMaterial3D to keep the pixel-art edges.
+
+## Rigid accessories and sockets
+
+| GLB basename | Socket | Bone in the GLB |
+| --- | --- | --- |
+| CH_Hair | HeadSocket | mixamorig:Head |
+| CH_ShoulderPad_L | LeftShoulderSocket | mixamorig:LeftShoulder |
+| CH_ShoulderPad_R | RightShoulderSocket | mixamorig:RightShoulder |
+| EQ_Sword | RightHandSocket | mixamorig:RightHand |
+| EQ_Shield | LeftShieldSocket | mixamorig:LeftForeArm |
+| EQ_Backpack | BackSocket | mixamorig:Spine2 |
+| — | LeftHandSocket | mixamorig:LeftHand |
+| EQ_Shield, alternate | RightShieldSocket | mixamorig:RightForeArm |
+
+The shield GLB contains the left fit. The optional right fit uses the other
+rear strap and the alternate transform in attachments.json. Stow the sword
+for that loadout: its right-hand Walking swing intersects the right shield.
+
+## Skinned replacements
+
+The files retain their original mesh names. They can deform independently on
+the same bind skeleton, but are not rigid socket props. Replace or hide the
+equivalent module already in guardian.glb. Move the replacement MeshInstance3D
+into the character hierarchy at the original transform, retain its imported
+Skin resource, and point its skeleton path at the live Guardian Skeleton3D.
+Do not add a second active skeleton merely to mount a clothing asset.
+
+| Module | Weighted areas and fit |
+| --- | --- |
+| 03 Clothing • Navy Tunic | Hips, spine and upper arms. The rest-pose fit matches the base body. |
+| 04 Clothing • Blue Scarf | Neck and upper spine. Uses two bones across the collar. |
+| 05 Leather • Belt and Baldric | Hips and spine. The diagonal strap spans torso segments. |
+| 07 Gloves • Leather Bracers | Forearms and hands. Cuffs follow wrist articulation. |
+| 08 Clothing • Trousers | Upper and lower legs. Fit includes the boot and cuff boundaries. |
+| 09 Boots • Leather | Lower legs and feet. Shin and toe box remain rigid segments. |
+| CH_ArmorCuffs | Upper legs. The cuffs sit over the trousers and depend on that fit. |
+
+Skin/face and the inset joint connectors are base components in guardian.glb.
+The package includes no cameras, lights or hidden prototype.
+
+## Validation and limits
+
+All 15 GLBs were reimported into Blender. Geometry and triangle counts, UVs,
+nearest filtering, rigid skin weights, the 22-bone hierarchy, all eight
+bone-parented socket transforms, rigid accessory alignment, and sample
+Walking poses passed the round-trip checks. Godot project import and playback
+were not completed. Existing hard block joints can still overlap at deep
+bends. The base file does not create gameplay attachment or equipment logic.
+
+References:
+- https://docs.godotengine.org/en/4.7/tutorials/assets_pipeline/importing_3d_scenes/import_configuration.html
+- https://docs.godotengine.org/en/4.7/tutorials/assets_pipeline/importing_3d_scenes/model_export_considerations.html
+- https://docs.godotengine.org/en/4.7/classes/class_boneattachment3d.html
+- https://docs.godotengine.org/en/4.7/classes/class_basematerial3d.html

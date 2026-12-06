@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://level/level.gd" id="1_level"]
+[ext_resource type="Script" path="res://level/level_generator.gd" id="2_generator"]
+[ext_resource type="Script" path="res://level/level_settings.gd" id="3_settings"]
+[ext_resource type="PackedScene" path="res://camera/top_down_camera_rig.tscn" id="4_camera"]
+[ext_resource type="PackedScene" path="res://player/player_character.tscn" id="5_player"]
+
+[sub_resource type="Resource" id="Resource_settings"]
+script = ExtResource("3_settings")
+
+[sub_resource type="Environment" id="Environment_level"]
+background_mode = 1
+background_color = Color(0.055, 0.072, 0.103, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.82, 0.88, 1, 1)
+ambient_light_energy = 0.65
+
+[node name="Level" type="Node3D"]
+physics_interpolation_mode = 2
+script = ExtResource("1_level")
+
+[node name="LevelGenerator" type="Node3D" parent="."]
+script = ExtResource("2_generator")
+settings = SubResource("Resource_settings")
+
+[node name="PlayerCharacter" parent="." instance=ExtResource("5_player")]
+process_mode = 4
+physics_interpolation_mode = 1
+visible = false
+
+[node name="CameraRig" parent="." instance=ExtResource("4_camera")]
+pitch = 55.0
+yaw = 45.0
+use_perspective = true
+perspective_fov = 42.0
+initial_zoom = 16.0
+minimum_zoom = 10.0
+maximum_zoom = 24.0
+free_camera_enabled = true
+movement_speed = 10.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_level")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55, -30, 0)
+light_energy = 1.0

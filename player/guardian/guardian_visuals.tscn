@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/guardian/guardian_visuals.gd" id="1_visuals"]
+[ext_resource type="PackedScene" path="res://player/guardian/guardian.glb" id="2_model"]
+[ext_resource type="AnimationLibrary" path="res://player/guardian/animations/Walking.glb" id="3_walk"]
+[ext_resource type="Script" path="res://player/guardian/guardian_equipment.gd" id="4_equipment"]
+[ext_resource type="PackedScene" path="res://player/guardian/accessories/CH_Hair.glb" id="5_hair"]
+[ext_resource type="PackedScene" path="res://player/guardian/accessories/CH_ShoulderPad_L.glb" id="6_left_shoulder"]
+[ext_resource type="PackedScene" path="res://player/guardian/accessories/CH_ShoulderPad_R.glb" id="7_right_shoulder"]
+[ext_resource type="PackedScene" path="res://player/guardian/accessories/EQ_Sword.glb" id="8_sword"]
+[ext_resource type="PackedScene" path="res://player/guardian/accessories/EQ_Shield.glb" id="9_shield"]
+[ext_resource type="PackedScene" path="res://player/guardian/accessories/EQ_Backpack.glb" id="10_backpack"]
+[ext_resource type="AnimationLibrary" path="res://player/guardian/animations/Unarmed Run Forward.fbx" id="11_run"]
+[ext_resource type="AnimationLibrary" path="res://player/guardian/animations/Idle.fbx" id="12_idle"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_idle"]
+animation = &"Idle/Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_running"]
+animation = &"Running/Unarmed Run Forward"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_running"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_running"]
+graph_offset = Vector2(-450, 0)
+nodes/Clip/node = SubResource("AnimationNodeAnimation_running")
+nodes/Clip/position = Vector2(-420, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_running")
+nodes/TimeScale/position = Vector2(-210, 120)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Clip"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_start"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_run"]
+resource_local_to_scene = true
+xfade_time = 0.15
+advance_mode = 2
+advance_condition = &"run_requested"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_idle"]
+resource_local_to_scene = true
+xfade_time = 0.15
+advance_mode = 2
+advance_condition = &"idle_requested"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_locomotion"]
+resource_local_to_scene = true
+states/Idle/node = SubResource("AnimationNodeAnimation_idle")
+states/Idle/position = Vector2(350, 100)
+states/Run/node = SubResource("AnimationNodeBlendTree_running")
+states/Run/position = Vector2(560, 100)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_start"), "Idle", "Run", SubResource("AnimationNodeStateMachineTransition_run"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_idle")]
+
+[node name="GuardianVisuals" type="Node3D"]
+script = ExtResource("1_visuals")
+
+[node name="Guardian" parent="." instance=ExtResource("2_model")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Guardian")
+libraries = {&"Idle": ExtResource("12_idle"), &"Locomotion": ExtResource("3_walk"), &"Running": ExtResource("11_run")}
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+root_node = NodePath("../Guardian")
+tree_root = SubResource("AnimationNodeStateMachine_locomotion")
+anim_player = NodePath("../AnimationPlayer")
+active = true
+parameters/Run/TimeScale/scale = 1.1
+
+[node name="Equipment" type="Node" parent="." node_paths=PackedStringArray("skeleton")]
+script = ExtResource("4_equipment")
+skeleton = NodePath("../Guardian/Dungeon Humanoid Rig/Skeleton3D")
+default_accessories = Dictionary[StringName, PackedScene]({
+&"BackSocket": ExtResource("10_backpack"),
+&"HeadSocket": ExtResource("5_hair"),
+&"LeftShieldSocket": ExtResource("9_shield"),
+&"LeftShoulderSocket": ExtResource("6_left_shoulder"),
+&"RightHandSocket": ExtResource("8_sword"),
+&"RightShoulderSocket": ExtResource("7_right_shoulder")
+})
